@@ -1,0 +1,177 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERA | Digital Menu</title>
+    <meta name="description" content="Browse ERA's contemporary Indian menu and order straight to WhatsApp - dosas, biryani, curries, and more.">
+    <meta property="og:title" content="ERA | Digital Menu">
+    <meta property="og:description" content="Contemporary Indian cuisine - browse the menu and order on WhatsApp.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#c9a227">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231a1a1a'/%3E%3Ctext x='50' y='68' font-size='52' font-family='Georgia,serif' font-weight='bold' fill='%23c9a227' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Image Modal -->
+    <div class="image-modal" id="imageModal">
+        <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+        <img src="" alt="" class="modal-image" id="modalImage">
+        <button class="modal-order" id="modalOrder"><i class="fab fa-whatsapp"></i> Order This</button>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-bag"></i> Your Order</h3>
+            <button class="cart-close" id="cartClose"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-body" id="cartBody">
+            <div class="cart-empty">
+                <i class="fas fa-utensils"></i>
+                <p>Your cart is empty</p>
+                <button class="btn btn-primary" id="startOrderBtn">Start Ordering</button>
+            </div>
+        </div>
+        <div class="cart-footer" id="cartFooter">
+            <div class="cart-totals">
+                <div class="total-row"><span>Subtotal</span><span id="subtotal">EGP 0.00</span></div>
+                <div class="total-row"><span>Tax (14%)</span><span id="tax">EGP 0.00</span></div>
+                <div class="total-row total"><span>Total</span><span id="total">EGP 0.00</span></div>
+            </div>
+            <button class="btn btn-whatsapp btn-full" id="checkoutBtn"><i class="fab fa-whatsapp"></i> Order via WhatsApp</button>
+            <button class="btn btn-secondary btn-full" id="clearCartBtn"><i class="fas fa-trash"></i> Clear Cart</button>
+        </div>
+    </aside>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-header">
+            <span class="logo">ERA</span>
+            <button class="mobile-close" id="mobileClose"><i class="fas fa-times"></i></button>
+        </div>
+        <nav class="mobile-nav" id="mobileNav"></nav>
+        <a href="https://wa.me/201234567890" class="btn btn-whatsapp mobile-whatsapp wa-link" target="_blank">
+            <i class="fab fa-whatsapp"></i> Order on WhatsApp
+        </a>
+    </div>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Search dishes..." autocomplete="off" aria-label="Search dishes">
+            <button class="search-clear" id="searchClear"><i class="fas fa-times"></i></button>
+        </div>
+        <button class="search-close" id="searchClose"><i class="fas fa-times"></i> Close</button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="main-nav" id="mainNav">
+        <div class="nav-inner">
+            <button class="nav-btn" id="menuBtn" aria-label="Menu"><i class="fas fa-bars"></i></button>
+            <a href="#" class="nav-logo">ERA</a>
+            <div class="nav-actions">
+                <button class="nav-btn" id="themeBtn" aria-label="Theme"><i class="fas fa-moon"></i></button>
+                <button class="nav-btn" id="searchBtn" aria-label="Search"><i class="fas fa-search"></i></button>
+                <button class="nav-btn cart-btn" id="cartBtn" aria-label="Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero" id="hero">
+        <div class="hero-content">
+            <span class="hero-badge"><i class="fas fa-star"></i> Chef's Selection</span>
+            <h1>ERA</h1>
+            <p>Contemporary Indian Cuisine</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary btn-lg" id="exploreBtn">Explore Menu <i class="fas fa-arrow-down"></i></button>
+                <a href="https://wa.me/201234567890" class="btn btn-whatsapp btn-lg wa-link" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Order Now
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Compact Category Bar (Sticky) -->
+    <div class="category-bar" id="categoryBar">
+        <div class="category-inner">
+            <button class="cat-scroll cat-scroll-left" id="catScrollLeft"><i class="fas fa-chevron-left"></i></button>
+            <div class="cat-pills" id="catPills"></div>
+            <button class="cat-scroll cat-scroll-right" id="catScrollRight"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+
+    <!-- Menu Section -->
+    <main class="menu-wrap">
+        <div class="menu-header">
+            <div class="menu-title-row">
+                <h2 id="catTitle">MAKE-IT-A-MEAL</h2>
+                <span class="count" id="itemCount">1 item</span>
+            </div>
+            <div class="menu-controls">
+                <div class="filters" id="filters">
+                    <button class="filter active" data-filter="all" aria-pressed="true">All</button>
+                    <button class="filter" data-filter="vegetarian" aria-pressed="false">🌱 Veg</button>
+                    <button class="filter" data-filter="spicy" aria-pressed="false">🌶️ Spicy</button>
+                    <button class="filter" data-filter="popular" aria-pressed="false">🔥 Popular</button>
+                    <button class="filter" data-filter="favorites" aria-pressed="false">❤️ Favorites</button>
+                </div>
+                <div class="view-toggle" id="viewToggle">
+                    <button class="view-btn active" data-view="grid" aria-pressed="true" aria-label="Grid view"><i class="fas fa-th-large"></i></button>
+                    <button class="view-btn" data-view="list" aria-pressed="false" aria-label="List view"><i class="fas fa-list"></i></button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="menu-grid" id="menuGrid"></div>
+        
+        <div class="no-results" id="noResults">
+            <i class="fas fa-search"></i>
+            <h3>No dishes found</h3>
+            <button class="btn btn-secondary" id="resetFilters">Show All</button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <span class="logo">ERA</span>
+                <p>Premium Indian Cuisine</p>
+            </div>
+            <div class="footer-links">
+                <a href="https://wa.me/201234567890" class="wa-link" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                <a href="#"><i class="fas fa-phone"></i> Call Us</a>
+            </div>
+        </div>
+        <p class="copyright">&copy; <span id="copyrightYear">2026</span> ERA. All rights reserved.</p>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <div class="floating-btns">
+        <button class="fab fab-cart" id="fabCart">
+            <i class="fas fa-shopping-bag"></i>
+            <span id="fabCount">0</span>
+        </button>
+        <a href="https://wa.me/201234567890" class="fab fab-whatsapp wa-link" target="_blank" aria-label="Order on WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <button class="fab fab-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
